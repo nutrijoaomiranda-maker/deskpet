@@ -203,7 +203,7 @@ async function bkEscolhe(recuperar) {
     navigator.storage.persist();
   } catch (e) {}
   if (a && a.o) {
-    if (recuperar || !petName) return bkCarrega(a.o);
+    if (recuperar || (!petName && !BK_T0)) return bkCarrega(a.o);
     if (a.o.id !== bkId()) return bkPergunta(a.o);
   }
   if (await bkGrava()) {
@@ -363,6 +363,62 @@ async function bkConfere() {
   } catch (e) {}
   await bkGrava();
 }
+// logo depois do nome: em que pasta o jogo guarda tudo. Fechar a janela do navegador sem escolher volta para a pergunta.
+function bkComeco(segue) {
+  bkLS('bichinho_bk_conv', '1');
+  if (BK.sem || (BK.dir && BK.st === 'ok')) {
+    if (BK.dir) bkGrava();
+    return segue();
+  }
+  bkMostra(
+    'comeco',
+    `<h2>Onde guardar o seu jogo?</h2><p>Escolha ou crie uma pasta no computador. O jogo vai guardar tudo de ${bkEsc(petName)} lá, sozinho, enquanto você joga.</p><p>Se um dia trocar de navegador ou de computador, clique em "Já tenho um backup" e escolha a mesma pasta.</p><div class="bkB"><button class="p" data-b="pasta">Escolher pasta</button><button data-b="x">Depois</button></div>`,
+    {
+      pasta: async () => {
+        await bkEscolhe();
+        if (BK.dir) {
+          if (!BK.pend) bkFecha();
+          segue();
+        }
+      },
+      x: () => {
+        bkFecha();
+        toast('Tudo bem. Quando quiser, é em Mais › Backup.');
+        segue();
+      },
+    },
+  );
+}
+// tela inicial de quem já joga: mostra a pasta ligada, ou o botão para escolher uma
+function bkInicio() {
+  if (!BK_T0 || BK.sem) return;
+  const sub = document.getElementById('inicioSub');
+  if (BK.dir) {
+    let d = document.getElementById('bkOnde');
+    if (!d) {
+      d = document.createElement('div');
+      d.id = 'bkOnde';
+      d.className = 'inicioSub';
+      sub.after(d);
+    }
+    d.textContent = `Guardando tudo na pasta "${BK.dir.name}"`;
+    return;
+  }
+  if (!SAVE_READY || !petName) return void setTimeout(bkInicio, 300);
+  if (document.getElementById('bkIni')) return;
+  const b = document.createElement('button');
+  b.id = 'bkIni';
+  b.className = 'bkIni';
+  b.textContent = 'Escolher a pasta do meu jogo';
+  b.onclick = async () => {
+    await bkEscolhe();
+    if (BK.dir) {
+      b.remove();
+      bkInicio();
+    }
+  };
+  sub.after(b);
+}
 // convite, uma única vez, só para quem já voltou ao jogo e nunca escolheu; espera a tela ficar livre
 function bkConvite() {
   if (BK.sem || BK.dir || !petName || bkLS('bichinho_bk_conv')) return;
@@ -399,7 +455,8 @@ function bkConvite() {
         BK.dir = d;
         BK.st = (await d.queryPermission({ mode: 'readwrite' })) === 'granted' ? 'ok' : 'permissao';
       })
-      .catch(() => {});
+      .catch(() => {})
+      .then(() => setTimeout(bkInicio, 300));
   document.getElementById('jogarBtn').addEventListener('click', () => {
     if (BK.dir) {
       if (BK.st === 'permissao') bkLibera();

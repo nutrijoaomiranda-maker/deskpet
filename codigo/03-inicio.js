@@ -123,8 +123,10 @@ function nameStep(sp) {
     needsUI();
     save();
     snap();
-    if (NV) tutStart();
-    else setTimeout(() => tips(0), 1200);
+    bkComeco(() => {
+      if (NV) tutStart();
+      else setTimeout(() => tips(0), 1200);
+    });
   };
   document.getElementById('goBtn').onclick = go;
   document.getElementById('petName').onkeydown = (e) => {

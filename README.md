@@ -4,13 +4,13 @@ Um companheiro para as pausas do home office.
 
 **Jogar:** https://nutrijoaomiranda-maker.github.io/deskpet/ (Chrome ou Edge, no computador)
 
-## Ligar o backup
+## Onde o jogo fica guardado
 
-1. No jogo, clique em **Mais** e depois em **Backup**.
-2. Clique em **Escolher pasta** e escolha ou crie uma pasta, por exemplo `Documentos/Deskpet`.
-3. Se o navegador pedir permissão, aceite.
+Depois de dar nome ao bichinho, o jogo pergunta em que pasta guardar tudo. Escolha ou crie uma, por exemplo `Documentos/Deskpet`, e aceite se o navegador pedir permissão. Ele guarda uma cópia sozinho, a cada 2 minutos.
 
-O jogo guarda uma cópia nessa pasta sozinho, a cada 2 minutos. Para recuperar em outro navegador ou computador, clique em **Já tenho um backup** na tela inicial e escolha a mesma pasta.
+- **No mesmo navegador:** é só abrir o link e clicar em **Jogar**.
+- **Em outro navegador ou computador:** clique em **Já tenho um backup** e escolha a mesma pasta.
+- **Trocar de pasta ou voltar para outro dia:** **Mais** e depois **Backup**.
 
 ## O que tem em cada pasta
 

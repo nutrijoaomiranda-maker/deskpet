@@ -164,6 +164,15 @@ let eco = {
   lastCheck: Date.now(),
 };
 const SAVE_KEY = 'bichinho_save_v1';
+// no link público a pessoa joga de verdade: sem botões de teste e sempre em tempo real. Para testar: ?teste=1 no fim do endereço
+const JOGADOR = /\.github\.io$/.test(location.hostname) && !/[?&]teste=1/.test(location.search);
+if (JOGADOR) {
+  document.body.classList.add('jogador');
+  document.getElementById('gear').textContent = 'Ajustes';
+  for (const id of ['formas', 'horas', 'acts']) document.getElementById(id).parentElement.classList.add('soTeste');
+  for (const id of ['estSel', 'climaSel', 'speed'])
+    document.getElementById(id).closest('label').classList.add('soTeste');
+}
 // ---- necessidades leves (0-100). Caem devagar em tempo real (fome 16 h, energia 16 h, carinho 12 h); na demonstração 40x mais rápido. Nunca punem: ele se cuida sozinho.
 const needs = { food: 80, energy: 90, love: 70 };
 const NEED_INFO = [

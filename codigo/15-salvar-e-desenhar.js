@@ -63,7 +63,7 @@ function loadSave() {
     formaReal = st.forma;
     st.forma = st.forma.slice(0, -1) + '1';
   }
-  if (s.speed2) st.speed = s.speed2; // 22/12 18:03: o mundo passou a ser em tempo real por padrão (saves antigos estavam no rápido)
+  if (s.speed2 && !JOGADOR) st.speed = s.speed2; // 22/12 18:03: o mundo passou a ser em tempo real por padrão (saves antigos estavam no rápido)
   Object.assign(eco, s.eco || {});
   eco.bag = eco.bag || {};
   eco.bau = eco.bau || {};
