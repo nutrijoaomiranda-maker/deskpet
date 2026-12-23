@@ -101,7 +101,7 @@ const careCan = {
   colher: () => !!pickPlot('colher'),
   regar: () => !!pickPlot('regar'),
   recolher: () => !!(farmReady('g') || farmReady('v')),
-  comer: () => needs.food < 80 && (hasAuto(eco.bag) || hasAuto(eco.bau) || eco.pote.length > 0),
+  comer: () => needs.food <= FOME_CUIDAR && (hasAuto(eco.bag) || hasAuto(eco.bau) || eco.pote.length > 0),
 };
 function careList() {
   return Object.keys(CARE_LBL).filter((k) => careCan[k]());
@@ -174,7 +174,7 @@ const WISH_DEF = [
   ],
   [
     'fome',
-    () => needs.food < 45 && careCan.comer(),
+    () => needs.food <= FOME_SO && careCan.comer(),
     'Deu uma fominha',
     () => IC('comer', 24),
     () => careStart(['comer']),
@@ -308,7 +308,7 @@ function showReturn(back, parts) {
   if (giftDue()) L.push([IC2('presente', 24), 'Ele achou um presentinho']);
   const fz = farmReady('g') + farmReady('v');
   if (fz && L.length < 3) L.push([vIcon('recolher'), 'Tem ovo e leite para recolher']);
-  if (needs.food < 50 && L.length < 3) L.push([ic('comer'), 'Ele está com um pouco de fome']);
+  if (needs.food <= FOME_CUIDAR && L.length < 3) L.push([ic('comer'), 'Ele está com um pouco de fome']);
   if (!L.length) return false;
   const nx = casaL < 8 ? casaL + 1 : 0;
   let obj = '';

@@ -385,7 +385,6 @@ function persoInfo() {
 // weighted pick for the autonomous routine: base 1 + how often you asked for it
 const AUTO = {
   frutas: 'frutas',
-  comer: 'comer',
   dormir: 'dormir',
   bola: 'bola',
   horta: 'horta',

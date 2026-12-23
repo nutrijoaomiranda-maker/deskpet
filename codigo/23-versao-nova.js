@@ -1,5 +1,5 @@
 // aviso de versão nova (só no link): confere versao.json a cada 30 min e quando a pessoa volta para a aba
-const VERSAO = '1798045757-cdb6.1';
+const VERSAO = '1798047098-7ffb.1';
 let verT = 0;
 async function verNova() {
   if (Date.now() - verT < 60000 || document.getElementById('verBtn')) return;

@@ -151,6 +151,19 @@ const encOpen = (k) => ((eco.enc && eco.enc.list) || []).some((e) => !e.done && 
 function canAuto(k) {
   return FOOD(k) && (autoRank(k) != null || (needs.food < 15 && k in SEEDS && !encOpen(k)));
 }
+// 23/12 17:41 decisão dela: sozinho, ele só começa a comer com a fome em 20% ou menos, e frutinhas primeiro.
+// Com frutinha guardada, a refeição vai até 50%; as outras comidas ele só usa uma por vez, enquanto estiver em 20% ou menos.
+const FOME_SO = 20,
+  FOME_CHEIO = 50,
+  FOME_CUIDAR = 25;
+let refeicao = false; // 25 = o mínimo de quando a pessoa volta depois de muito tempo
+const temBerry = () => eco.pote.includes('berry') || eco.bag.berry > 0 || eco.bau.berry > 0;
+const berryMadura = () => fruitObjs.some((o) => !o.hidden && o.fruit === 'berry' && fruitReady(o));
+function querComer() {
+  if (needs.food <= FOME_SO) refeicao = true;
+  else if (needs.food >= FOME_CHEIO || !temBerry()) refeicao = false;
+  return refeicao;
+}
 function hasAuto(src) {
   return Object.keys(src).some((k) => src[k] > 0 && canAuto(k));
 }

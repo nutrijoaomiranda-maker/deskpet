@@ -95,7 +95,7 @@ const FACE = {
 function mood() {
   if (pet.anim === 'dormindo' && pet.state === 'act') return ['dormindo', 'Dormindo'];
   if (needs.energy < 30) return ['cansado', 'Cansado'];
-  if (needs.food < 35) return ['fome', 'Com fome'];
+  if (needs.food <= FOME_SO) return ['fome', 'Com fome'];
   if (needs.love < 30) return ['carente', 'Carente'];
   if (['feliz', 'carinho', 'bola'].includes(pet.anim) || (needs.food > 60 && needs.energy > 60 && needs.love > 60))
     return ['feliz', 'Feliz'];
@@ -775,11 +775,15 @@ const ORD = {
   comer() {
     const o = O('bowl'),
       [x, y] = reachPoint(o, 'comendo');
-    if (!eco.pote.length) {
-      const fromBag = hasAuto(eco.bag),
+    const semB = !eco.pote.includes('berry') && eco.pote.length < BOWL_MAX,
+      bagB = semB && eco.bag.berry > 0,
+      bauB = semB && !bagB && eco.bau.berry > 0,
+      pega = (src) => takeFood(src, src.berry > 0 ? Math.min(3, src.berry) : 1, 1);
+    if (!eco.pote.length || bagB || bauB) {
+      const fromBag = !bauB && hasAuto(eco.bag),
         fromBau = hasAuto(eco.bau);
       if (fromBag) {
-        takeFood(eco.bag, 3, 1);
+        pega(eco.bag);
         ecoInfo();
         return goTo(
           x,
@@ -803,7 +807,7 @@ const ORD = {
           () => {
             pet.face = 1;
             act('feliz', loops('feliz', 1), 'pegando comida no baú', 1, () => {
-              takeFood(eco.bau, 3, 1);
+              pega(eco.bau);
               ecoInfo();
               goTo(
                 x,
@@ -830,13 +834,13 @@ const ORD = {
       () => {
         pet.over = o;
         act('comendo', loops('comendo', 3), 'comendo do potinho', 1, () => {
-          const fk = eco.pote.shift();
+          const fk = eco.pote.splice(Math.max(0, eco.pote.indexOf('berry')), 1)[0];
+          if (!fk) return;
           addNeed('food', FOODVAL(fk));
           if (fk in DISH) burst('heart', 2);
           burst('note', 1);
           ecoInfo();
           save();
-          if (!eco.pote.length) notify('pote', 'o potinho acabou!', 60);
         });
       },
       'indo até o potinho',
@@ -1009,7 +1013,8 @@ const ORD = {
     farm('colher');
   },
   frutas() {
-    const c = fruitObjs.filter((o) => !o.hidden && fruitReady(o));
+    let c = fruitObjs.filter((o) => !o.hidden && fruitReady(o));
+    if (needs.food <= FOME_SO && berryMadura()) c = c.filter((o) => o.fruit === 'berry');
     if (!c.length) {
       pet.timer = 1;
       return idle();
@@ -1029,7 +1034,7 @@ const ORD = {
           eco.fruit[o.id] = Date.now() + (o.fdays || F.days) * DAY() * 1000;
           gain(o.fruit, F.n);
           burst('note', 2);
-          if (c.length > 1 && needs.food >= 50) pet.chain = ['frutas'];
+          if (c.length > 1 && needs.food > FOME_SO) pet.chain = ['frutas'];
         });
       },
       'indo ' + F.label,

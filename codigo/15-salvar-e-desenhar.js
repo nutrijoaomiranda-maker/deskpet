@@ -389,21 +389,21 @@ function autonomous() {
   if (eco.farmDay !== dayKey() && (farmReady('g') || farmReady('v')) && Math.random() < 0.5) return ORD.recolher();
   if (needs.energy < 25 || (nightNow() && Math.random() < 0.6)) return ORD.dormir();
   // 23/12 (pedido dela): com fome (<50) ele cuida de comer. Se tem comida guardada, come; se não tem, vai buscar: fruta madura → canteiro maduro → planta/rega (se tiver semente). Sem nenhuma fonte, avisa o que falta.
-  if (needs.food < 50) {
+  if (querComer()) {
+    if (!temBerry() && berryMadura()) return ORD.frutas();
     const temComida = eco.pote.length > 0 || hasAuto(eco.bag) || hasAuto(eco.bau);
     if (temComida) return ORD.comer();
     if (fruitObjs.some((o) => !o.hidden && fruitReady(o))) return ORD.frutas();
     const sem = Object.values(eco.seeds).some((n) => n > 0);
     if (pickPlot('colher') || pickPlot('regar') || (sem && pickPlot('plantar')) || (sem && pickPlot('arar')))
       return ORD.horta();
-    if (needs.food < 35)
-      notify(
-        'semcomida',
-        sem
-          ? 'estou com fome… a horta ainda está crescendo'
-          : 'estou com fome e não tem comida: compre sementes no Baú ou me mande pescar',
-        1800,
-      );
+    notify(
+      'semcomida',
+      sem
+        ? 'estou com fome… a horta ainda está crescendo'
+        : 'estou com fome e não tem comida: compre sementes no Baú ou me mande pescar',
+      1800,
+    );
   }
   {
     const est =
@@ -436,7 +436,7 @@ function autonomous() {
 }
 let obT = 0;
 function update(dt) {
-  if (pet.state === 'act' && pet.anim && /^(ho|su|jd)_/.test(pet.anim) && (needs.food < 35 || needs.energy < 25))
+  if (pet.state === 'act' && pet.anim && /^(ho|su|jd)_/.test(pet.anim) && (needs.food <= FOME_SO || needs.energy < 25))
     pet.dur = Math.min(pet.dur, 0);
   updateClima(dt);
   visTick(dt);
@@ -588,7 +588,7 @@ function update(dt) {
     } else if (pet.chain && pet.chain.length) ORD[pet.chain.shift()]();
     else if (pet.hortaLoop) ORD.horta();
     else if (CARE && careNext()) {
-    } else if (needs.food < 50 && hasAuto(eco.bag))
+    } else if (hasAuto(eco.bag) && querComer())
       ORD.comer(); // 23/12 com fome: come o que acabou de pegar antes de guardar
     else if (Object.keys(eco.bag).length && O('chest'))
       ORD.guardar(); // terminou a tarefa com a mochila cheia: ele mesmo leva pro baú

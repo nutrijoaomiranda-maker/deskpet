@@ -25,7 +25,7 @@ function suOk(force) {
       !pet.queue &&
       !CARE &&
       !pet.evo &&
-      needs.food >= 35 &&
+      needs.food > FOME_SO &&
       needs.energy >= 25)
   );
 }
