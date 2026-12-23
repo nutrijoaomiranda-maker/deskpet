@@ -1,6 +1,8 @@
 # Deskpet (versão de teste)
 
-Um companheiro para as pausas do home office. O jogo abre pelo link do site e está sempre na versão mais nova. Use o Chrome ou o Edge no computador.
+Um companheiro para as pausas do home office.
+
+**Jogar:** https://nutrijoaomiranda-maker.github.io/deskpet/ (Chrome ou Edge, no computador)
 
 ## Ligar o backup
 
@@ -10,9 +12,14 @@ Um companheiro para as pausas do home office. O jogo abre pelo link do site e es
 
 O jogo guarda uma cópia nessa pasta sozinho, a cada 2 minutos. Para recuperar em outro navegador ou computador, clique em **Já tenho um backup** na tela inicial e escolha a mesma pasta.
 
-## Sem internet
+## O que tem em cada pasta
 
-O arquivo `Jogar.html` tem o jogo inteiro e abre com dois cliques. Ele não se atualiza sozinho.
+- `index.html`: a página do jogo.
+- `codigo/`: o jogo em partes, uma por assunto (horta, pesca, loja, baú, backup...). Os números mostram a ordem em que carregam.
+- `estilo/`: cores, tamanhos e janelas.
+- `arte/`: só as imagens que o jogo usa hoje.
+- `dados/`: o mapa e as plantas.
+- `versao.json`: avisa a quem está com a aba aberta que saiu versão nova.
 
 ## Créditos
 
