@@ -1,12 +1,6 @@
 # Deskpet (versão de teste)
 
-O jogo inteiro está no arquivo `Jogar.html`. Não precisa instalar nada e funciona sem internet.
-
-## Como jogar no computador
-
-1. Clique no botão verde **Code** e depois em **Download ZIP**.
-2. Abra a pasta baixada e extraia o conteúdo.
-3. Dê dois cliques em **Jogar.html**. Use o Chrome ou o Edge.
+Um companheiro para as pausas do home office. O jogo abre pelo link do site e está sempre na versão mais nova. Use o Chrome ou o Edge no computador.
 
 ## Ligar o backup
 
@@ -14,12 +8,12 @@ O jogo inteiro está no arquivo `Jogar.html`. Não precisa instalar nada e funci
 2. Clique em **Escolher pasta** e escolha ou crie uma pasta, por exemplo `Documentos/Deskpet`.
 3. Se o navegador pedir permissão, aceite.
 
-O jogo guarda uma cópia nessa pasta sozinho, a cada 2 minutos. Ao abrir o jogo de novo, o navegador pode pedir a permissão outra vez.
+O jogo guarda uma cópia nessa pasta sozinho, a cada 2 minutos. Para recuperar em outro navegador ou computador, clique em **Já tenho um backup** na tela inicial e escolha a mesma pasta.
 
-Para recuperar em outro navegador ou computador, clique em **Já tenho um backup** na tela inicial e escolha a mesma pasta.
+## Sem internet
 
-## Atualizar
+O arquivo `Jogar.html` tem o jogo inteiro e abre com dois cliques. Ele não se atualiza sozinho.
 
-Baixe o ZIP de novo e abra o `Jogar.html` novo no mesmo navegador. O seu bichinho continua lá.
+## Créditos
 
-Versão atual: 1798040548-d3be com pasta de backup (23/12/2026)
+O chão do mapa usa o pacote Sunnyside World, de danieldiggle: https://danieldiggle.itch.io/sunnyside
