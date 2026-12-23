@@ -477,12 +477,7 @@ function bkConvite() {
 }
 let sheetMode = 'bau';
 function openSheet(m) {
-  if (m === 'loja') return openLoja();
-  if (m === 'bau') return openBau();
-  sheetMode = m === 'loja' ? 'loja' : 'bau';
-  document.getElementById('sheetTitle').textContent = sheetMode === 'loja' ? 'Lojinha' : 'Baú';
-  renderSheet();
-  document.getElementById('sheet').hidden = false;
+  return m === 'loja' ? openLoja() : openBau();
 }
 let sellOpen = null;
 // moedinha que pula do botão mostrando quanto aquela venda vai render
